@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.2 (2026-12-21)
+
+- Security updates: Go 1.27.5 (net/http, mime/multipart and encoding/json),
+  golang.org/x/net 0.64.0, excelize 2.11.1 with a workbook parsing fix, and
+  DOMPurify 3.5.0 for the Markdown preview.
+- The README's development steps work on a fresh clone and cover running a
+  built binary. CONTRIBUTING.md now covers branch names, commits and updating
+  dependencies.
+
 ## 1.1.1 (2026-11-23)
 
 - Grid previews now cover old Word `.doc` files (Word 97 to 2003) and RTF.
