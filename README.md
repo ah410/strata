@@ -286,13 +286,22 @@ downloads an hour instead of a minute.
 
 ## Development
 
-```bash
-# terminal 1: API
-cd backend && STRATA_AUTH=none STRATA_TLS=off go run . -root ~/some-test-folder
+Run these from the repo root. The Go server embeds the built UI, so it won't compile until
+`backend/dist` exists; build the frontend once after cloning.
 
-# terminal 2: UI with hot reload, proxying /api to :8080
-cd frontend && npm install && npm run dev
+```bash
+# once: build the UI into backend/dist
+cd frontend && npm install && npm run build && cd ..
+
+# terminal 1: API, serving a folder that must already exist
+mkdir -p ~/strata-dev/files ~/strata-dev/config
+cd backend && STRATA_AUTH=none STRATA_TLS=off go run . -root ~/strata-dev/files -config ~/strata-dev/config
+
+# terminal 2: UI with hot reload at http://localhost:5173, proxying /api to :8080
+cd frontend && npm run dev
 ```
+
+`-config` is optional. Without it favorites, recents and thumbnails aren't kept between runs.
 
 Build a production binary (it embeds the UI):
 
@@ -300,6 +309,18 @@ Build a production binary (it embeds the UI):
 cd frontend && npm run build     # writes ../backend/dist
 cd ../backend && go build -o strata .
 ```
+
+Run it with a folder to serve and a config folder, both of which must exist:
+
+```bash
+mkdir -p ~/strata/files ~/strata/config
+./strata -root ~/strata/files -config ~/strata/config
+```
+
+On the first start it prints a setup code and a certificate fingerprint. Open
+`https://localhost:8080`, check that the fingerprint matches before accepting the browser's
+warning, then enter the code and choose a passphrase. The `STRATA_*` settings under
+[Configuration](#configuration) also work as flags; `./strata -h` lists them.
 
 Run the tests with `cd backend && go test -race ./...` and `cd frontend && npm test`. The
 backend tests need a built UI in `backend/dist`. The workbook tests generate their own files;
